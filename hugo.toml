@@ -2,7 +2,8 @@
 baseURL = '/'
 locale = 'zh-cn'
 title = "qiuqiu's blog"
-theme = 'PaperMod'
+theme = 'terminal'
+defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
 copyright = "QiuQiu"
 
@@ -11,21 +12,21 @@ home = ["HTML", "RSS", "JSON"]
 
 
 [params]
-  defaultTheme = "auto"
-  ShowReadingTime = true
-  ShowShareButtons = true
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowWordCount = true
-  UseHugoToc = true
+  contentTypeName = "posts"
+  centerTheme = true
+  showMenuItems = 3
+  readMore = "阅读全文"
+  readOtherPosts = "其他文章"
+  menuMore = "更多"
+  toc = true
+  tocTitle = "目录"
+  readingTime = true
+  minuteReadingTime = "分钟阅读"
+  words = "字"
   author = "QiuQiu"
 
-  [params.assets]
-    favicon = "favicon.png"
-    favicon16x16 = "favicon.png"
-    favicon32x32 = "favicon.png"
-    apple_touch_icon = "favicon.png"
+  [params.logo]
+    logoText = "qiuqiu's blog"
 
 [menu]
   [[menu.main]]

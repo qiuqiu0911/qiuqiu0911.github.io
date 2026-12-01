@@ -8,7 +8,7 @@
 
 1. **自动触发**：当代码推送到 `main` 分支时，GitHub Actions 会自动触发部署流程
 2. **构建过程**：
-   - 检出代码和子模块（如主题）
+   - 检出代码和仓库内的 Terminal 主题
    - 安装 Hugo 和必要依赖
    - 使用 Hugo 构建静态站点，baseURL 设置为 `https://<your-username>.github.io/blog/`
    - 上传构建产物
@@ -65,7 +65,7 @@ hugo server -D
 ## 注意事项
 
 1. **分支名称**：确保你的默认分支名称是 `main`，如果是 `master` 需要修改 `.github/workflows/deploy.yaml` 中的分支名称
-2. **子模块**：如果你的主题是通过 git submodule 添加的，workflow 会自动拉取
+2. **主题**：`themes/terminal` 随仓库构建，来源为 [Terminal 8ef994c](https://github.com/panr/hugo-theme-terminal/tree/8ef994c0e0303861b1204d1248541af06c9bfea6)。
 3. **构建时间**：首次部署可能需要几分钟，后续部署会更快
 4. **HTTPS**：GitHub Pages 自动提供 HTTPS 支持
 

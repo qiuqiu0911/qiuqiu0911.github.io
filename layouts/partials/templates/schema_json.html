@@ -8,9 +8,9 @@
   "url": {{ site.Home.Permalink | jsonify | safeJS }},
   "description": {{ site.Params.description | plainify | truncate 180 | jsonify | safeJS }},
   {{- if (eq site.Params.schema.publisherType "Person") }}
-  "image": {{ site.Params.assets.favicon | default "favicon.ico" | absURL | jsonify | safeJS }},
+  "image": {{ "favicon.png" | absURL | jsonify | safeJS }},
   {{- else }}
-  "logo": {{ site.Params.assets.favicon | default "favicon.ico" | absURL | jsonify | safeJS }},
+  "logo": {{ "favicon.png" | absURL | jsonify | safeJS }},
   {{- end }}
   "sameAs": [
     {{- if site.Params.schema.sameAs }}
@@ -77,8 +77,7 @@
   {{- if .Params.cover.image }}
   "image": {{ if (ne .Params.cover.relative true) }}{{ .Params.cover.image | absURL | jsonify | safeJS }}{{ else }}{{ (path.Join .RelPermalink .Params.cover.image) | absURL | jsonify | safeJS }}{{ end }},
   {{- else }}
-    {{- $images := partial "templates/_funcs/get-page-images" . -}}
-    {{- with index $images 0 }}
+    {{- with .Resources.GetMatch "*.{png,jpg,jpeg,webp}" }}
   "image": {{ .Permalink | jsonify | safeJS }},
     {{- end }}
   {{- end }}
@@ -111,7 +110,7 @@
     "name": {{ site.Title | jsonify | safeJS }},
     "logo": {
       "@type": "ImageObject",
-      "url": {{ site.Params.assets.favicon | default "favicon.ico" | absURL | jsonify | safeJS }}
+      "url": {{ "favicon.png" | absURL | jsonify | safeJS }}
     }
   }
 }

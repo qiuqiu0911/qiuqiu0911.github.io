@@ -1,0 +1,42 @@
+{{ define "main" }}
+<article class="post">
+  <h1 class="post-title">{{ .Title }}</h1>
+  <label for="query">搜索文章标题和正文</label>
+  <input id="query" type="search" placeholder="输入关键词">
+  <p id="search-status" role="status"></p>
+  <ul id="results"></ul>
+</article>
+<script type="module">
+  const input = document.querySelector("#query");
+  const results = document.querySelector("#results");
+  const status = document.querySelector("#search-status");
+  try {
+    const response = await fetch({{ "index.json" | relURL }});
+    if (!response.ok) throw new Error("index");
+    const articles = await response.json();
+    function search() {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      results.replaceChildren();
+      if (!words.length) {
+        status.textContent = "";
+        return;
+      }
+      for (const article of articles) {
+        const text = (article.title + " " + article.content).toLowerCase();
+        if (!words.every(word => text.includes(word))) continue;
+        const link = document.createElement("a");
+        link.href = article.permalink;
+        link.textContent = article.title;
+        const item = document.createElement("li");
+        item.append(link);
+        results.append(item);
+      }
+      status.textContent = "找到 " + results.children.length + " 篇文章";
+    }
+    input.addEventListener("input", search);
+    search();
+  } catch {
+    status.textContent = "搜索索引加载失败，请刷新重试。";
+  }
+</script>
+{{ end }}
