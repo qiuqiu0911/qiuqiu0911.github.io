@@ -76,7 +76,7 @@ hugo server -D
 1. 查看 **Actions** 标签页中的构建日志
 2. 确认仓库设置中 GitHub Pages 已正确配置
 3. 确认 workflow 权限设置正确
-4. 检查 Hugo 版本兼容性（当前使用 v0.140.2）
+4. 检查 Hugo 版本兼容性（版本见部署工作流中的 `HUGO_VERSION`）
 
 ## 自定义域名（可选）
 
